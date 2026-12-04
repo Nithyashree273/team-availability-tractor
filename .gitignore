@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# SQLite database files
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+
+# Environment variables
+.env
+.env.local

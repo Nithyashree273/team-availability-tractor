@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Availability Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="page-header">
+      <div class="header-text">
+        <h1>Team Availability Tracker</h1>
+        <p class="subtitle">Track live team availability and update member status in real time.</p>
+      </div>
+      <div class="sync-indicator" aria-live="polite">
+        <span class="sync-dot" aria-hidden="true"></span>
+        <span id="sync-status-text">Syncing every 5s</span>
+      </div>
+    </header>
+
+    <main>
+      <!-- Summary count cards -->
+      <section class="summary-grid" aria-label="Availability summary">
+        <div class="summary-card">
+          <span class="summary-label">Total Members</span>
+          <strong class="summary-value" id="total-count">0</strong>
+        </div>
+        <div class="summary-card summary-card--available">
+          <span class="summary-label">Available</span>
+          <strong class="summary-value" id="available-count">0</strong>
+        </div>
+        <div class="summary-card summary-card--unavailable">
+          <span class="summary-label">Unavailable</span>
+          <strong class="summary-value" id="unavailable-count">0</strong>
+        </div>
+      </section>
+
+      <!-- Filter controls -->
+      <section class="toolbar" aria-label="Filter controls">
+        <div class="filter-group" role="group" aria-label="Filter team members by availability">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">
+            All
+          </button>
+          <button type="button" class="filter-btn" data-filter="available" aria-pressed="false">
+            Available
+          </button>
+          <button type="button" class="filter-btn" data-filter="unavailable" aria-pressed="false">
+            Unavailable
+          </button>
+        </div>
+      </section>
+
+      <!-- Error banner (hidden unless an error occurs) -->
+      <section id="error-banner" class="error-banner hidden" role="alert">
+        <div class="error-content">
+          <strong>Something went wrong:</strong>
+          <span id="error-message"></span>
+        </div>
+        <div class="error-actions">
+          <button type="button" id="retry-btn" class="btn-secondary hidden">Retry</button>
+          <button type="button" id="dismiss-error-btn" class="btn-dismiss" aria-label="Dismiss error">
+            Dismiss
+          </button>
+        </div>
+      </section>
+
+      <!-- Loading state -->
+      <section id="loading-state" class="state-box" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Loading team members...</p>
+      </section>
+
+      <!-- Empty state -->
+      <section id="empty-state" class="state-box hidden" aria-live="polite">
+        <h2 id="empty-title">No team members found</h2>
+        <p id="empty-description">There are no team members to display right now.</p>
+      </section>
+
+      <!-- Team member cards container (rendered purely from the users array) -->
+      <section id="user-list" class="user-grid" aria-label="Team members"></section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
